@@ -7,19 +7,34 @@ Built to cover what people actually use apps like Notezilla and Simple Sticky No
 (desktop-pinned notes, reminders tied to a note, checklists, quick search, an undo-friendly
 trash) without a paid tier, a login, or any telemetry.
 
+## Screenshots
+
+| | |
+|---|---|
+| ![A sticky note](screenshots/note-basic.png) | ![The note's More menu](screenshots/more-menu.png) |
+| ![Color picker](screenshots/color-picker.png) | ![Reminder with repeat option](screenshots/reminder.png) |
+
 ## Features
 
 - Draggable, resizable sticky notes that live on your desktop, each its own window
 - Six color themes (five classic sticky colors + a dark skin)
-- Rich text (bold/italic/underline) or checklist mode per note
+- Rich text (bold/italic/underline) or checklist mode, with multiple pages/tabs per note
 - Pin any note always-on-top
-- Reminders — set a date/time on a note and get a Windows notification when it's due
+- Reminders — one-time or repeating (daily/weekly/monthly), with snooze, as a Windows
+  notification
+- Tags for organizing notes beyond color
+- Protect a note with a passphrase (encrypted at rest)
+- Attach files to a note, or set a faint background image (e.g. a logo) behind the text
+- Built-in templates (Checklist, To-do List, Meeting Notes, While You Were Out, Missed Phone
+  Call) plus your own custom saved templates
 - Global hotkey (`Ctrl+Alt+N`) to create a new note from anywhere
-- Tray icon: new note, search, show/hide all notes, trash, quit
-- Search palette across all notes
+- Tray icon: new note, search, recently closed, show/hide all notes, trash, quit
+- Search palette across all notes and tags
 - Trash with restore (soft delete — nothing is gone until you empty the trash)
+- Save an individual note as a file, or hand it off to your email app to send
 - Export all notes to Markdown or a full JSON backup
-- 100% offline — notes are stored locally at `%APPDATA%/punchout-sticky-notes/notes.json`
+- 100% offline — notes are stored locally at `%APPDATA%/punchout-sticky-notes/notes.json`,
+  with atomic saves and an automatic backup file so a crash or power loss can't corrupt it
 
 ## Development
 
