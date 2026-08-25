@@ -48,7 +48,13 @@ see "Known scope boundaries" below.
   with `document.execCommand('bold'|'italic'|'underline')` — no rich-text library. This is a
   deliberate scope choice for a sticky-notes app (not a document editor); `execCommand` is
   deprecated but still functional in Chromium/Electron and is fine for this narrow use.
-  Content is persisted as raw `innerHTML` in the note's `text` field.
+  Content is persisted as raw `innerHTML` in the note's `text` field. URLs typed/pasted into
+  the text are auto-wrapped into `<a target="_blank">` on blur (`linkifyHtml`); the editor's
+  `onClick` intercepts clicks that land on a link and opens it via `window.open` (routed to
+  `shell.openExternal` by `interceptNavigation` in `main.cjs`) instead of the default
+  contentEditable behavior of just placing the caret — a deliberate override so a plain click
+  opens the link, matching Notezilla-style sticky notes rather than Google Docs' ctrl+click
+  convention.
 - **No dev-launch `.bat` exists yet** (same as the sibling Punchout PDF Reader project) — Jeff
   isn't hands-on with a terminal; the assistant runs `npm run electron:dev` directly via a
   background shell during development sessions.

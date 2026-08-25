@@ -161,6 +161,13 @@ export default function NoteWindow({ id }) {
     if (linked !== editorRef.current.innerHTML) editorRef.current.innerHTML = linked;
     onTextInput();
   };
+  const onEditorClick = (e) => {
+    const link = e.target.closest('a');
+    if (link) {
+      e.preventDefault();
+      window.open(link.href, '_blank');
+    }
+  };
 
   const toggleMode = () => patchPage({ mode: activePage.mode === 'checklist' ? 'text' : 'checklist' });
   const setColor = (color) => {
@@ -563,6 +570,7 @@ export default function NoteWindow({ id }) {
           suppressContentEditableWarning
           onInput={onTextInput}
           onBlur={onEditorBlur}
+          onClick={onEditorClick}
         />
       ) : (
         <ChecklistEditor items={activePage.items || []} onAdd={addItem} onUpdate={updateItem} onRemove={removeItem} />
