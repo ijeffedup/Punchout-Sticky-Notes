@@ -61,6 +61,16 @@
 .trash-item:hover {
   background: rgba(255, 255, 255, 0.06);
 }
+/* Note color classes (from NoteWindow.css) set a light pastel background here but no text
+   color, so they'd otherwise inherit .trash's near-white text — unreadable. Force dark text
+   for every color except note-dark, which already sets its own light text for its dark bg. */
+.trash-item.note-yellow,
+.trash-item.note-pink,
+.trash-item.note-blue,
+.trash-item.note-green,
+.trash-item.note-purple {
+  color: #1a1a1a;
+}
 .trash-text {
   font-size: 13px;
   white-space: nowrap;
