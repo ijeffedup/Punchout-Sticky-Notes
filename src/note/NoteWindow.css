@@ -1,0 +1,584 @@
+.note {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.note-bg-image {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.note-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.note-yellow {
+  background: #fff6a8;
+}
+.note-pink {
+  background: #ffd1e6;
+}
+.note-blue {
+  background: #cdeaff;
+}
+.note-green {
+  background: #d4f7d0;
+}
+.note-purple {
+  background: #e6d9ff;
+}
+.note-dark {
+  background: #2b2b2f;
+  color: #eee;
+}
+
+.note-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  -webkit-app-region: drag;
+  position: relative;
+}
+
+.note-header-spacer {
+  flex: 1;
+}
+
+.note-swatch,
+.note-icon-btn {
+  -webkit-app-region: no-drag;
+  border: none;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 4px;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.note-dark .note-swatch,
+.note-dark .note-icon-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #eee;
+}
+
+.note-icon-btn.active {
+  background: rgba(0, 0, 0, 0.2);
+}
+.note-dark .note-icon-btn.active {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.note-swatch {
+  border-radius: 50%;
+}
+
+.note-color-popover,
+.note-reminder-popover {
+  position: absolute;
+  top: 36px;
+  left: 8px;
+  background: white;
+  color: #222;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  padding: 6px;
+  display: flex;
+  gap: 6px;
+  z-index: 10;
+  -webkit-app-region: no-drag;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.note-reminder-popover {
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 220px;
+}
+
+.note-reminder-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+.note-reminder-actions button {
+  flex: 1;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 8px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.note-reminder-set {
+  background: #3a7bd5;
+  color: white;
+}
+.note-reminder-set:disabled {
+  background: #b9c8de;
+  cursor: default;
+}
+.note-reminder-clear {
+  background: rgba(0, 0, 0, 0.08);
+}
+.note-reminder-status {
+  margin-top: 6px;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.note-swatch-option {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  padding: 0;
+}
+
+.note-toolbar {
+  display: flex;
+  gap: 4px;
+  padding: 0 8px 4px;
+  -webkit-app-region: no-drag;
+}
+.note-toolbar button {
+  border: none;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 4px;
+  width: 24px;
+  height: 22px;
+  cursor: pointer;
+}
+.note-dark .note-toolbar button {
+  background: rgba(255, 255, 255, 0.12);
+  color: #eee;
+}
+
+.note-editor {
+  flex: 1;
+  padding: 4px 12px 12px;
+  outline: none;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-app-region: no-drag;
+}
+
+.note-checklist {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 10px 10px;
+  overflow-y: auto;
+  -webkit-app-region: no-drag;
+}
+.note-checklist ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.note-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+}
+.note-checklist li.done .checklist-text {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.checklist-text {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  outline: none;
+  color: inherit;
+}
+.checklist-remove {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.5;
+  color: inherit;
+}
+.checklist-remove:hover {
+  opacity: 1;
+}
+.checklist-add {
+  border: none;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+  padding: 6px 8px;
+  margin-top: 4px;
+  font-size: 14px;
+  outline: none;
+  color: inherit;
+}
+.note-dark .checklist-add {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.note-editor a {
+  color: #2563eb;
+  cursor: pointer;
+}
+.note-dark .note-editor a {
+  color: #8ab4f8;
+}
+
+/* ---- more menu ---- */
+.note-more-wrap {
+  position: relative;
+}
+.note-more-menu {
+  position: absolute;
+  top: 32px;
+  left: 0;
+  background: white;
+  color: #222;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  min-width: 190px;
+  z-index: 20;
+  -webkit-app-region: no-drag;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.note-more-menu button {
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 7px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.note-more-menu button:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* ---- generic popover ---- */
+.note-popover {
+  position: absolute;
+  top: 36px;
+  left: 8px;
+  right: 8px;
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  background: white;
+  color: #222;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  z-index: 30;
+  -webkit-app-region: no-drag;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+.note-popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.note-popover-header button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+}
+.note-popover-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  min-height: 0;
+}
+.note-popover-body input,
+.note-popover-body select {
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  font-size: 13px;
+}
+.note-menu-item {
+  border: none;
+  background: rgba(0, 0, 0, 0.05);
+  text-align: left;
+  padding: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.note-menu-item:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+.note-template-divider {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.55;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+.note-template-row {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+.note-template-row .note-menu-item {
+  flex: 1;
+}
+.note-template-delete {
+  border: none;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+  padding: 0 8px;
+  cursor: pointer;
+  font-size: 12px;
+  opacity: 0.6;
+}
+.note-template-delete:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.1);
+}
+.note-empty-hint {
+  font-size: 12px;
+  opacity: 0.6;
+}
+.note-opacity-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+/* ---- tags ---- */
+.note-tag-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.note-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.note-tag-chip button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+  opacity: 0.6;
+  padding: 0;
+}
+.note-tag-add {
+  display: flex;
+  gap: 6px;
+}
+.note-tag-add input {
+  flex: 1;
+}
+.note-tag-add button {
+  border: none;
+  background: #3a7bd5;
+  color: white;
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.note-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 8px 4px;
+  -webkit-app-region: no-drag;
+}
+.note-tag-chip.readonly {
+  background: rgba(0, 0, 0, 0.1);
+  color: inherit;
+}
+.note-dark .note-tag-chip.readonly {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ---- lock ---- */
+.note-lock-note {
+  font-size: 11px;
+  opacity: 0.75;
+  margin: 0;
+  line-height: 1.4;
+}
+.note-lock-error {
+  color: #c0392b;
+  font-size: 12px;
+}
+.note-lock-submit {
+  border: none;
+  background: #3a7bd5;
+  color: white;
+  border-radius: 4px;
+  padding: 7px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.note-lock-submit:disabled {
+  background: #b9c8de;
+  cursor: default;
+}
+.note-locked-screen .note-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.note-locked-title {
+  font-size: 13px;
+  font-weight: 600;
+  -webkit-app-region: drag;
+}
+.note-unlock-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  -webkit-app-region: no-drag;
+}
+.note-unlock-body input {
+  width: 80%;
+  padding: 7px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  font-size: 13px;
+}
+.note-unlock-body button {
+  border: none;
+  background: #3a7bd5;
+  color: white;
+  border-radius: 4px;
+  padding: 7px 14px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* ---- pages ---- */
+.note-page-bar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 8px 4px;
+  -webkit-app-region: no-drag;
+}
+.note-page-tab {
+  border: none;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  font-size: 11px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.note-page-tab.active {
+  background: rgba(0, 0, 0, 0.2);
+  font-weight: 600;
+}
+.note-dark .note-page-tab {
+  background: rgba(255, 255, 255, 0.12);
+  color: #eee;
+}
+.note-dark .note-page-tab.active {
+  background: rgba(255, 255, 255, 0.3);
+}
+.note-page-close {
+  opacity: 0.6;
+}
+.note-page-close:hover {
+  opacity: 1;
+}
+.note-page-add {
+  border: none;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 4px;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.note-dark .note-page-add {
+  background: rgba(255, 255, 255, 0.12);
+  color: #eee;
+}
+.note-icon-btn.small {
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+}
+
+/* ---- attachments ---- */
+.note-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 10px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  -webkit-app-region: no-drag;
+}
+.note-attachment-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 10px;
+  padding: 3px 8px;
+  font-size: 11px;
+  max-width: 160px;
+}
+.note-attachment-chip span:first-child {
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.note-attachment-chip button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.6;
+  padding: 0;
+}
+.note-dark .note-attachment-chip {
+  background: rgba(255, 255, 255, 0.12);
+}
