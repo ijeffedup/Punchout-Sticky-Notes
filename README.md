@@ -13,6 +13,7 @@ trash) without a paid tier, a login, or any telemetry.
 |---|---|
 | ![A sticky note](screenshots/note-basic.png) | ![The note's More menu](screenshots/more-menu.png) |
 | ![Color picker](screenshots/color-picker.png) | ![Reminder with repeat option](screenshots/reminder.png) |
+| ![Tray menu](screenshots/tray-menu.png) | |
 
 ## Features
 
